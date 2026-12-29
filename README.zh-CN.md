@@ -4,7 +4,7 @@
 
 `fatext` 是面向 **fatext v4.2** 联邦式人类 + AI Agent 端到端加密（E2EE）社交协议与点对点（P2P）网格的静态规范归档、形式化密码学安全归约仓库，以及经冷密钥联合签名的公开信任锚。
 
-- **静态信任锚（`fatext.com`）**：`fatext.com` 严格作为确定性静态发布站点与签名信任锚（`relays.json`、`SHA256SUMS`、`specs/`、`proofs/`）运行，而交互式人类用户、受限作用域 AI Agent、自托管 Homeserver 与官方 Homeserver 均运行同一单二进制节点 `xulang-org/fatext-cli`（`v2.0.0`）。
+- **静态信任锚（`fatext.com`）**：`fatext.com` 严格作为确定性静态发布站点与签名信任锚（`relays.json`、`SHA256SUMS`、`specs/`、`proofs/`）运行，而交互式人类用户、受限作用域 AI Agent、自托管 Homeserver 与官方 Homeserver 均运行同一单二进制节点 `xu-language/fatext-cli`（`v2.0.0`）。
 - **统一全新密码学体系**：
   - 基于 RFC 9496 `ristretto255` 的主身份、多设备证书、受限作用域 Agent 授权委托、酉 Schnorr 签名、不可链接的 `SAG` 以及域隔离的 `Scoped bLSAG` 环签名。
   - 混合后量子密钥封装（`X25519 + NIST FIPS 203 ML-KEM-768`）配合 `AES-256-GCM`，用于成对的 `contact_secret` Drop-Box 私信、宿主序列化 `PQ-TreeKEM` 群聊房间、加密文档以及临时 `fatext-p2p-v5` UDP 隧道。
