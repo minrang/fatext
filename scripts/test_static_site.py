@@ -27,7 +27,7 @@ from verify_relay_registry import (
 from verify_vectors import verify_all_vectors
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILTIN_REGISTRY_HASH = "f4aa6f56cc8301df9e8aee7fbf92d6177063f6cc36af7e4de8c8230d5c698765"
+BUILTIN_REGISTRY_HASH = "9e92ae1edb3e1be0dbfaf83f9da6be53b474e054c5926f3cb3d2eced4fd98dba"
 
 
 class _TableColumnChecker(HTMLParser):
@@ -189,14 +189,14 @@ def check_production_key_and_microlog_guards() -> None:
         # Production mode with a non-dev official key must still refuse silent dev witness fallback
         alt_seed = hashlib.sha3_256(b"test-only-non-dev-official-key").digest()
         os.environ["FATEXT_OFFICIAL_KEY_SEED_HEX"] = alt_seed.hex()
-        relays, revoked = load_and_verify_registry(ROOT / "registry", now_ts=1796003600, min_pow_bits=22)
+        relays, revoked = load_and_verify_registry(ROOT / "registry", now_ts=1798600000, min_pow_bits=22)
         try:
             build_transparency_chain(
                 ROOT / "registry",
                 relays,
                 revoked,
                 0,
-                1796003600,
+                1798600000,
                 alt_seed,
                 witness_seeds=None,
                 precollected_cosigs={},
@@ -280,7 +280,7 @@ def check_production_key_and_microlog_guards() -> None:
 
 
 def check_negative_registry_guards() -> None:
-    relays, revoked = load_and_verify_registry(ROOT / "registry", now_ts=1796003600, min_pow_bits=22)
+    relays, revoked = load_and_verify_registry(ROOT / "registry", now_ts=1798600000, min_pow_bits=22)
     revoked_ids = {r["relay_id"] for r in revoked}
     sample = copy.deepcopy(relays[0])
 
@@ -288,7 +288,7 @@ def check_negative_registry_guards() -> None:
     bad_ep = copy.deepcopy(sample)
     bad_ep["endpoints"]["udp"] = "evil.invalid:9999"
     try:
-        verify_manifest_dict(bad_ep, revoked_ids, now_ts=1796003600)
+        verify_manifest_dict(bad_ep, revoked_ids, now_ts=1798600000)
         raise AssertionError("accepted tampered endpoint manifest")
     except ValueError:
         pass
@@ -302,7 +302,7 @@ def check_negative_registry_guards() -> None:
 
     # 3. Revoked relay ID must be rejected
     try:
-        verify_manifest_dict(sample, revoked_ids | {sample["relay_id"]}, now_ts=1796003600)
+        verify_manifest_dict(sample, revoked_ids | {sample["relay_id"]}, now_ts=1798600000)
         raise AssertionError("accepted revoked relay manifest")
     except ValueError:
         pass
@@ -335,7 +335,7 @@ def check_negative_registry_guards() -> None:
 
         # 6. Split-view equivocation at pinned epoch must raise ERR_REGISTRY_EQUIVOCATION
         try:
-            verify_transparency_chain_entries(chain_doc["entries"], pub32, pinned_epoch=12, pinned_hash="a" * 64, witness_pubs=witness_pubs, quorum=quorum)
+            verify_transparency_chain_entries(chain_doc["entries"], pub32, pinned_epoch=13, pinned_hash="a" * 64, witness_pubs=witness_pubs, quorum=quorum)
             raise AssertionError("accepted split-view equivocated chain")
         except ValueError as exc:
             assert "ERR_REGISTRY_EQUIVOCATION" in str(exc)

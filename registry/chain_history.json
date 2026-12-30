@@ -1,5 +1,5 @@
 {
-  "head_op_summary": "checkpoint:3-active-seeds-1-revoked",
+  "head_op_summary": "rotate:official-release-key-v2.4.0",
   "historical_epochs": [
     {
       "epoch": 1,
@@ -66,6 +66,12 @@
       "generated_at": 1794400000,
       "op_summary": "revoke:ftx_9r0k3d7m2x8p4q1w6z5v",
       "state_hash": "cb472c21f4af71b08f4846cca7c14c3c79e201709c7d9d3ceec101ca9099ac86"
+    },
+    {
+      "epoch": 12,
+      "generated_at": 1796003600,
+      "op_summary": "checkpoint:3-active-seeds-1-revoked",
+      "state_hash": "b0f150fce36971cbdf259dfe5479ac68e25ba8a7c7ce8ef387eec8a67d23c821"
     }
   ],
   "v": 4

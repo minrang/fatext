@@ -56,6 +56,20 @@
         "witness_id": "witness-3"
       }
     ],
+    "13": [
+      {
+        "cosig": "zmFXEArFsxFIDq3JQV4/MwNkGzvtj/89/zYy2r1IeftZR0zTPujgAr7tsAOG/ojVDufcOQKFfGmYFSdG8k8XBg==",
+        "witness_id": "witness-1"
+      },
+      {
+        "cosig": "t7hzVwTW2wXJckF+6PLOwAgIxo60zfHcg9jLPvllYYcilXfD9EBZrhRMit6c8bNBia2Q8cHHiH64pbMw9UxzAA==",
+        "witness_id": "witness-2"
+      },
+      {
+        "cosig": "AB0pBZCjnrzhzFeqXWdRJDvdjor1fupqf7tDFupGVqi6OnI1C5yWyJHyDNWDGO90Z0pZC50AweYyagy5HCDdDA==",
+        "witness_id": "witness-3"
+      }
+    ],
     "2": [
       {
         "cosig": "P95KG6OuayrtmyQzlaE65tqCODwrAFggU5l7fLecJ7ebZAk18SacScqxcedDww5mrU22CsGKm0MpsAbLzrdKDg==",

@@ -562,7 +562,7 @@ def verify_manifest_dict(data: dict[str, Any], revoked_ids: set[str], now_ts: in
     return data
 
 
-def load_and_verify_registry(registry_dir: Path, now_ts: int = 1796003600, min_pow_bits: int = 22) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def load_and_verify_registry(registry_dir: Path, now_ts: int = 1798600000, min_pow_bits: int = 22) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     revoked_path = registry_dir / "revoked.json"
     revoked_data = json.loads(revoked_path.read_text(encoding="utf-8"))
     revoked_list = revoked_data.get("revoked_relays", [])
@@ -590,9 +590,9 @@ def load_and_verify_registry(registry_dir: Path, now_ts: int = 1796003600, min_p
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--registry-dir", type=Path, default=ROOT / "registry")
-    ap.add_argument("--now", type=int, default=1796003600, help="Unix timestamp for manifest expiry check (<=0 uses current wall clock)")
+    ap.add_argument("--now", type=int, default=1798600000, help="Unix timestamp for manifest expiry check (<=0 uses current wall clock)")
     ap.add_argument("--head-epoch", type=int, default=0, help="Registry head epoch (<=0 derives from chain_history.json)")
-    ap.add_argument("--generated-at", type=int, default=1796003600, help="Transparency chain head generated_at (<=0 uses --now)")
+    ap.add_argument("--generated-at", type=int, default=1798600000, help="Transparency chain head generated_at (<=0 uses --now)")
     ap.add_argument("--min-pow-bits", type=int, default=22)
     ap.add_argument("--seed-file", type=Path, default=None)
     ap.add_argument("--witness-cosigs-file", type=Path, default=None)
