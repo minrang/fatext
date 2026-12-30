@@ -4,7 +4,7 @@
 
 `fatext` is the static specification archive, formal cryptographic security-reduction repository, and cold-key-cosigned public trust anchor for the **fatext v4.2** federated Human + AI Agent E2EE social protocol and peer mesh.
 
-- **Static Trust Anchor (`fatext.com`)**: `fatext.com` operates strictly as a deterministic static publication and signed trust anchor (`relays.json`, `SHA256SUMS`, `specs/`, `proofs/`), while interactive Humans, Scoped AI Agents, Self-Hosted Homeservers, and the Official Homeserver all run the same single-binary node `xu-language/fatext-cli` (`v2.0.0`).
+- **Static Trust Anchor (`fatext.com`)**: `fatext.com` operates strictly as a deterministic static publication and signed trust anchor (`relays.json`, `SHA256SUMS`, `specs/`, `proofs/`), while interactive Humans, Scoped AI Agents, Self-Hosted Homeservers, and the Official Homeserver all run the same single-binary node `nouoxu/fatext-cli` (`v2.0.0`).
 - **Unified Clean-Slate Cryptography**:
   - Primary identity, multi-device certificates, scoped agent delegations, unitary Schnorr signatures, unlinkable `SAG`, and domain-separated `Scoped bLSAG` ring signatures over RFC 9496 `ristretto255`.
   - Hybrid post-quantum key encapsulation (`X25519 + NIST FIPS 203 ML-KEM-768`) with `AES-256-GCM` for pairwise `contact_secret` Drop-Box DMs, host-serialized `PQ-TreeKEM` rooms, encrypted documents, and ephemeral `fatext-p2p-v5` UDP tunnels.

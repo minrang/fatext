@@ -12,7 +12,7 @@
 ## 2. GitOps Submission Steps
 
 1. Export a signed manifest JSON file under `registry/relays/<relay_id>.json` using `fatext relay manifest`.
-2. Open a Pull Request to `xu-language/fatext`.
+2. Open a Pull Request to `xulang-org/fatext`.
 3. Automated verification (`python3 scripts/verify_relay_registry.py`) checks Genesis PoW, `microlog` continuity, `operator_sig`, [NIST FIPS 203 `ML-KEM-768`](https://csrc.nist.gov/pubs/fips/203/final) + `X25519` key sizes, and `registry/revoked.json` status.
 4. Maintainers append the previous head to `registry/chain_history.json`, increment `registry_epoch`, collect at least `2-of-3` independent [C2SP `tlog-cosignature`](https://c2sp.org/tlog-cosignature) witness signatures (`registry/witnesses.json`), and sign `relays.json` + `relays-chain.json` offline (`prev_registry_hash` transparency chain).
 
